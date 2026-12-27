@@ -1,16 +1,91 @@
-Exercício
+# Exercícios de Programação Orientada a Objetos (POO)
 
-Crie uma hierarquia de classes para tratar os tipos de ingresso que podem ser comercializados em um cinema. O ingresso deve ter um valor, nome do filme e informar se é dublado ou legendado. A partir desse ingresso devem ser criados os tipos Meia entrada e ingresso família. Cada ingresso deve ter um método que retorna o seu valor real ( baseado no valor informado na criação do ingresso) para os de meia entrada o seu valor deve ser de metade do valor, para os ingressos família deve-se retornar o valor multiplicado pelo número de pessoas e fornecer um desconto de 5% quando o número de pessoas for maior que 3.
+## 1. Hierarquia de classes para ingressos de cinema
 
-Crie uma hierarquia de classes que definam os tipos de usuários de um sistema, use os seguintes requisitos:
+Crie uma hierarquia de classes para representar os diferentes tipos de ingressos comercializados por um cinema.
 
-Classe Gerente que terá os atributos: Nome, Email, Senha e um atributo que informa se ele é administrador, esse último deve ser sempre verdadeiro;
-Classe Vendedor que terá os seguintes atributos: Nome, Email, Senha, Quantidade de vendas e um atributo que informa se ele é administrador, esse útimo deve ser sempre falso;
-Classe Atendente que terá os seguintes atributos: Nome, Email, Senha, Valor em caixa e um atributo que informa se ele é administrador, esse ultimo deve ser sempre falso.
-Cada classe deve ter seus respectivos getters e setters ( para atributos que façam sentido ter) e as classes devem ter os seguintes métodos
+A classe principal, `Ingresso`, deve possuir os seguintes atributos:
 
-A classe Gerente deve ter os métodos Gerar relatório financeiro, Consultar vendas, Realizar login, Realizar logff, alterar dados, alterar senha;
-A classe Vendedor deve ter os métodos Realizar venda ( incrementar o número de vendas quando acionado), Consultar vendas, Realizar login, Realizar logoff, alterar dados, alterar senha;
-A classe Atendente deve ter os métodos Receber pagamentos (onde o método recebe um valor que deve ser incrementado no valor em caixa), Fechar o caixa, Realizar Login, Realizar logoff, alterar dados e alterar senha;
+- Valor do ingresso;
+- Nome do filme;
+- Idioma do filme (dublado ou legendado).
 
-Escreve uma hierarquia de classes para criação de relógios para diferentes lugares do mundo, defina uma classe pai que tenha as propriedades Hora, minuto e segundo com seus respectivos getters e setters (atendendo as regras do funcionamento de um relógio) e um método que deverá retornar a hora no formato HH:MM:SS, a partir dessa classe crie 2 implementações, uma chamada relógio Americando e outra chamada relógio Brasileiro, lembrando que para o relógio americano não existem as horas de 13 até 24. Defina também na super classe um método que ficará por responsabilidade da classe que extende-la definir seu funcionamemnto, esse método deve receber um relógio ( independente da implementação) e deve-se extrair as informações dele e usa-la no objeto que recebeu para setar as novas informações do relógio.
+A partir dessa classe, devem ser criadas as seguintes subclasses:
+
+- `MeiaEntrada`;
+- `Familia`.
+
+Cada tipo de ingresso deve implementar um método que retorne seu valor real, considerando o valor informado durante a criação do ingresso.
+
+**Regras de negócio:**
+
+- **Meia-entrada:** o valor do ingresso deve corresponder à metade do valor original.
+- **Ingresso família:** o valor deve ser multiplicado pela quantidade de pessoas. Quando a quantidade de pessoas for superior a 3, deve ser aplicado um desconto de 5% sobre o valor total.
+
+---
+
+## 2. Hierarquia de classes para usuários de um sistema
+
+Crie uma hierarquia de classes para representar os diferentes tipos de usuários de um sistema, considerando os seguintes requisitos:
+
+### Classe Gerente
+
+Deve possuir os seguintes atributos:
+
+- Nome;
+- Email;
+- Senha;
+- Administrador (deve ser sempre `true`).
+
+**Métodos:**
+
+- Gerar relatório financeiro;
+- Consultar vendas;
+- Realizar login;
+- Realizar logoff;
+- Alterar dados;
+- Alterar senha.
+
+### Classe Vendedor
+
+Deve possuir os seguintes atributos:
+
+- Nome;
+- Email;
+- Senha;
+- Quantidade de vendas;
+- Administrador (deve ser sempre `false`).
+
+**Métodos:**
+
+- Realizar venda (incrementar a quantidade de vendas a cada operação);
+- Consultar vendas;
+- Realizar login;
+- Realizar logoff;
+- Alterar dados;
+- Alterar senha.
+
+### Classe Atendente
+
+Deve possuir os seguintes atributos:
+
+- Nome;
+- Email;
+- Senha;
+- Valor em caixa;
+- Administrador (deve ser sempre `false`).
+
+**Métodos:**
+
+- Receber pagamentos (receber um valor como parâmetro e adicioná-lo ao valor em caixa);
+- Fechar caixa;
+- Realizar login;
+- Realizar logoff;
+- Alterar dados;
+- Alterar senha.
+
+### Requisitos gerais
+
+- Cada classe deve possuir seus respectivos getters e setters, quando fizer sentido disponibilizá-los.
+- Os atributos que determinam permissões ou informações operacionais devem respeitar as regras de negócio estabelecidas.
+- A hierarquia deve utilizar os conceitos de herança e orientação a objetos para evitar duplicação desnecessária de código.
